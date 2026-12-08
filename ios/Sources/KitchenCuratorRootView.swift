@@ -4,12 +4,20 @@ import SwiftUI
 /// Width-class adaptation also responds to iPad multitasking windows.
 struct KitchenCuratorRootView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var selection: KitchenSection = .recipes
+    @State private var selection: KitchenSection? = .recipes
+
+    // The iPad sidebar accepts an optional selection; iPhone tabs require a value.
+    private var tabSelection: Binding<KitchenSection> {
+        Binding(
+            get: { selection ?? .recipes },
+            set: { selection = $0 }
+        )
+    }
 
     var body: some View {
         Group {
             if horizontalSizeClass == .compact {
-                TabView(selection: $selection) {
+                TabView(selection: tabSelection) {
                     ForEach(KitchenSection.allCases) { section in
                         sectionContent(section)
                             .tabItem { Label(section.title, systemImage: section.symbol) }
@@ -20,14 +28,15 @@ struct KitchenCuratorRootView: View {
                 NavigationSplitView {
                     List(selection: $selection) {
                         ForEach(KitchenSection.allCases) { section in
-                            Label(section.title, systemImage: section.symbol)
-                                .tag(section)
+                            NavigationLink(value: section) {
+                                Label(section.title, systemImage: section.symbol)
+                            }
                         }
                     }
                     .listStyle(.sidebar)
                     .navigationTitle("Kitchen Curator")
                 } detail: {
-                    sectionContent(selection)
+                    sectionContent(selection ?? .recipes)
                 }
                 .navigationSplitViewStyle(.balanced)
             }
