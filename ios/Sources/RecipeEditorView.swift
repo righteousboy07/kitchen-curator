@@ -19,7 +19,9 @@ struct RecipeEditorView: View {
         Form {
             Section("Recipe") {
                 TextField("Recipe title", text: $title)
+#if os(iOS)
                     .textInputAutocapitalization(.words)
+#endif
             }
             Section("Ingredients") {
                 ForEach($ingredients) { $ingredient in
@@ -27,7 +29,9 @@ struct RecipeEditorView: View {
                         TextField("Ingredient", text: $ingredient.name)
                         HStack {
                             TextField("Amount", value: $ingredient.quantity, format: .number)
+#if os(iOS)
                                 .keyboardType(.decimalPad)
+#endif
                             TextField("Unit", text: Binding(
                                 get: { ingredient.unit ?? "" },
                                 set: { ingredient.unit = $0.isEmpty ? nil : $0 }
