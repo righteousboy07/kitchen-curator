@@ -8,10 +8,12 @@ struct PlaylistSourcesView: View {
         Form {
             Section {
                 TextField("Paste YouTube playlist URL", text: $playlistURL)
+#if os(iOS)
                     .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .textContentType(.URL)
+#endif
+                    .autocorrectionDisabled()
                     .accessibilityLabel("YouTube playlist URL")
                 Button("Save Playlist", systemImage: "plus") {
                     sources.add(playlistURL)
