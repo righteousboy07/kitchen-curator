@@ -1,0 +1,41 @@
+name: Native macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/native-macos.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/native-macos.yml']
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - working-directory: ios
+        run: xcodegen generate --spec project.yml
+      - name: Compile native Mac application
+        working-directory: ios
+        run: |
+          xcodebuild -project KitchenCurator.xcodeproj \
+            -scheme KitchenCuratorMac -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/KitchenCurator" \
+            ARCHS=${{ matrix.arch }} ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned test application
+        run: |
+          APP="$RUNNER_TEMP/KitchenCurator/Build/Products/Release/Kitchen Curator.app"
+          test -d "$APP"
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/KitchenCurator-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KitchenCurator-native-${{ matrix.arch }}
+          path: ${{ runner.temp }}/KitchenCurator-${{ matrix.arch }}.zip
+          if-no-files-found: error
