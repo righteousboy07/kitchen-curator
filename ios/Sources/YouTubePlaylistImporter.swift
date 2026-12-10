@@ -1,15 +1,27 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// YouTube Data API v3 playlist metadata importer.
 /// Requires an API key configured by the app owner; never bundle a private key
 /// in a public repository or expose a server-side credential in the iOS app.
 struct YouTubePlaylistImporter {
-    let apiKey: String
-    let session: URLSession
+    typealias Loader = (URLRequest) async throws -> (Data, URLResponse)
 
-    init(apiKey: String, session: URLSession = .shared) {
-        self.apiKey = apiKey
-        self.session = session
+    private let apiKey: String
+    private let load: Loader
+
+    init(apiKey: String) {
+        let session = URLSession(configuration: .ephemeral)
+        self.init(apiKey: apiKey, load: { request in
+            try await session.data(for: request)
+        })
+    }
+
+    init(apiKey: String, load: @escaping Loader) {
+        self.apiKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.load = load
     }
 
     func videos(playlistID: String, maxPages: Int = 10) async throws -> [PlaylistVideo] {
@@ -25,25 +37,35 @@ struct YouTubePlaylistImporter {
             components.queryItems = [
                 URLQueryItem(name: "part", value: "snippet"),
                 URLQueryItem(name: "playlistId", value: playlistID),
-                URLQueryItem(name: "maxResults", value: "50"),
-                URLQueryItem(name: "key", value: apiKey)
+                URLQueryItem(name: "maxResults", value: "50")
             ]
             if let pageToken {
                 components.queryItems?.append(URLQueryItem(name: "pageToken", value: pageToken))
             }
-            var request = URLRequest(url: components.url!)
+            guard let url = components.url else { throw ImportError.invalidPlaylist }
+            var request = URLRequest(url: url)
             request.timeoutInterval = 30
-            let (data, response) = try await session.data(for: request)
+            request.setValue(apiKey, forHTTPHeaderField: "X-Goog-Api-Key")
+            let (data, response) = try await load(request)
             guard let http = response as? HTTPURLResponse else { throw ImportError.invalidResponse }
             guard (200...299).contains(http.statusCode) else { throw ImportError.httpStatus(http.statusCode) }
             let page = try JSONDecoder().decode(PlaylistItemsPage.self, from: data)
             for item in page.items {
                 guard let id = item.snippet.resourceId?.videoId,
-                      !id.isEmpty, seen.insert(id).inserted else { continue }
-                videos.append(PlaylistVideo(id: id, title: item.snippet.title, description: item.snippet.description ?? "",
-                                          sourceURL: URL(string: "https://www.youtube.com/watch?v=\(id)")!))
+                      id.utf8.count == 11,
+                      id.utf8.allSatisfy({ (48...57).contains($0) || (65...90).contains($0)
+                          || (97...122).contains($0) || $0 == 45 || $0 == 95 }),
+                      seen.insert(id).inserted else { continue }
+                var watchURL = URLComponents()
+                watchURL.scheme = "https"
+                watchURL.host = "www.youtube.com"
+                watchURL.path = "/watch"
+                watchURL.queryItems = [URLQueryItem(name: "v", value: id)]
+                guard let sourceURL = watchURL.url else { continue }
+                videos.append(PlaylistVideo(id: id, title: item.snippet.title,
+                                            description: item.snippet.description ?? "", sourceURL: sourceURL))
             }
-            guard let next = page.nextPageToken, !next.isEmpty else { break }
+            guard let next = page.nextPageToken, !next.isEmpty, next != pageToken else { break }
             pageToken = next
         }
         return videos

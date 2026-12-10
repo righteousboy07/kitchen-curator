@@ -23,7 +23,7 @@ struct PlaylistSourcesView: View {
             } header: {
                 Text("Recipe playlists")
             } footer: {
-                Text("Saved playlists are ready for a future importer. Saving a URL does not download or analyze its videos.")
+                Text("Save a playlist, then tap it to preview its videos. Saving the URL itself does not contact YouTube.")
             }
 
             Section("Saved Playlists") {
@@ -32,12 +32,16 @@ struct PlaylistSourcesView: View {
                         .foregroundStyle(.secondary)
                 }
                 ForEach(sources.sources) { source in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(source.playlistID).font(.headline)
-                        Text(source.url.absoluteString)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .textSelection(.enabled)
+                    NavigationLink {
+                        PlaylistPreviewView(source: source)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(source.playlistID).font(.headline)
+                            Text(source.url.absoluteString)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                        }
                     }
                 }
                 .onDelete(perform: sources.delete)

@@ -41,6 +41,30 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/KitchenCuratorDerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             build
+      - name: Test playlist preview with mock responses
+        working-directory: ios
+        run: |
+          set -o pipefail
+          DEVICE_ID="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          iphones = [dev for runtime, entries in sorted(devices.items(), reverse=True)
+                     if ".iOS-" in runtime for dev in entries
+                     if dev.get("isAvailable") and dev["name"].startswith("iPhone")]
+          if not iphones:
+              sys.exit("No available iPhone simulator")
+          preferred = next((dev for dev in iphones if dev["name"] == "iPhone 16"), iphones[0])
+          print(preferred["udid"])
+          ')"
+          xcodebuild \
+            -project KitchenCurator.xcodeproj \
+            -scheme KitchenCurator \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$DEVICE_ID" \
+            -derivedDataPath "$RUNNER_TEMP/KitchenCuratorDerivedData" \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            test
       - name: Upload build diagnostics
         if: failure()
         uses: actions/upload-artifact@v4

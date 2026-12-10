@@ -24,7 +24,8 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
     scheme:
-      testTargets: []
+      testTargets:
+        - KitchenCuratorTests
   KitchenCuratorMac:
     type: application
     platform: macOS
@@ -38,3 +39,13 @@ targets:
         CODE_SIGN_STYLE: Automatic
     scheme:
       testTargets: []
+  KitchenCuratorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: KitchenCurator
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
