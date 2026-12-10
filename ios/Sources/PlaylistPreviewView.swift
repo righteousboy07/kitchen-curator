@@ -19,7 +19,9 @@ struct PlaylistPreviewView: View {
         Form {
             Section {
                 SecureField("YouTube Data API key", text: $apiKey)
+#if os(iOS)
                     .textInputAutocapitalization(.never)
+#endif
                     .autocorrectionDisabled()
                     .disabled(coordinator.isImporting)
 

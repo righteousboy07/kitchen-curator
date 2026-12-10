@@ -3,7 +3,16 @@ import SwiftUI
 /// Native adaptive navigation shared by iPhone and iPad.
 /// Width-class adaptation also responds to iPad multitasking windows.
 struct KitchenCuratorRootView: View {
+#if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#endif
+    private var compactLayout: Bool {
+#if os(iOS)
+        horizontalSizeClass == .compact
+#else
+        false
+#endif
+    }
     @State private var selection: KitchenSection? = .recipes
 
     // The iPad sidebar accepts an optional selection; iPhone tabs require a value.
@@ -16,7 +25,7 @@ struct KitchenCuratorRootView: View {
 
     var body: some View {
         Group {
-            if horizontalSizeClass == .compact {
+            if compactLayout {
                 TabView(selection: tabSelection) {
                     ForEach(KitchenSection.allCases) { section in
                         sectionContent(section)
