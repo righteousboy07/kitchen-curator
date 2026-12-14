@@ -13,7 +13,10 @@ struct KitchenCuratorRootView: View {
         false
 #endif
     }
+    @EnvironmentObject private var playlistStore: PlaylistSourceStore
+    @AppStorage("didOfferPlaylistSetup") private var didOfferPlaylistSetup = false
     @State private var selection: KitchenSection? = .recipes
+    @State private var showPlaylistSetup = false
 
     // The iPad sidebar accepts an optional selection; iPhone tabs require a value.
     private var tabSelection: Binding<KitchenSection> {
@@ -49,6 +52,26 @@ struct KitchenCuratorRootView: View {
                 }
                 .navigationSplitViewStyle(.balanced)
             }
+        }
+        .task {
+            guard !didOfferPlaylistSetup else { return }
+            didOfferPlaylistSetup = true
+            if playlistStore.sources.isEmpty && playlistStore.errorMessage == nil {
+                showPlaylistSetup = true
+            }
+        }
+        .sheet(isPresented: $showPlaylistSetup) {
+            NavigationStack {
+                PlaylistSourcesView()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Done") { showPlaylistSetup = false }
+                        }
+                    }
+            }
+#if os(macOS)
+            .frame(minWidth: 540, minHeight: 420)
+#endif
         }
     }
 
