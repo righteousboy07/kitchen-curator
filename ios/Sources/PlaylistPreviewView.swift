@@ -3,6 +3,8 @@ import SwiftUI
 @MainActor
 struct PlaylistPreviewView: View {
     let source: PlaylistSource
+    @EnvironmentObject private var recipeStore: RecipeStore
+    @State private var importResult = ""
 
     @StateObject private var coordinator = PlaylistImportCoordinator()
     @State private var apiKey = ""
@@ -31,6 +33,7 @@ struct PlaylistPreviewView: View {
                 } else {
                     Button("Preview Videos", systemImage: "play.rectangle") {
                         selectedIDs.removeAll()
+                        importResult = ""
                         coordinator.start(playlistID: source.playlistID, apiKey: apiKey)
                         apiKey = ""
                     }
@@ -47,7 +50,19 @@ struct PlaylistPreviewView: View {
                     Text(coordinator.errorMessage ?? coordinator.status)
                         .foregroundStyle(.secondary)
 
+                    if !coordinator.videos.isEmpty {
+                        Button("Select All") { selectedIDs = Set(coordinator.videos.map(\.id)) }
+                        Button("Clear Selection") { selectedIDs.removeAll() }
+                    }
+                    if !importResult.isEmpty {
+                        Text(importResult).foregroundStyle(.secondary)
+                    }
                     if !selectedIDs.isEmpty {
+                        Button("Save Recipe Drafts (\(selectedIDs.count))", systemImage: "books.vertical") {
+                            let count = recipeStore.importVideos(coordinator.videos.filter { selectedIDs.contains($0.id) })
+                            importResult = recipeStore.errorMessage ?? "Saved \(count) new drafts. Existing recipes were preserved."
+                            if recipeStore.errorMessage == nil { selectedIDs.removeAll() }
+                        }
                         ShareLink(item: selectedLinks) {
                             Label("Share selected links (\(selectedIDs.count))", systemImage: "square.and.arrow.up")
                         }
