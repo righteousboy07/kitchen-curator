@@ -9,6 +9,7 @@ final class PlaylistSourceStore: ObservableObject {
     @Published private(set) var errorMessage: String?
 
     private let fileURL: URL
+    private var loadFailed = false
 
     init(fileURL: URL? = nil) {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -19,8 +20,10 @@ final class PlaylistSourceStore: ObservableObject {
     func clearError() { errorMessage = nil }
 
     func add(_ rawURL: String) {
+        guard !loadFailed else { errorMessage = "Saved playlists could not be read. Restore the file before making changes."; return }
         errorMessage = nil
         guard let url = URL(string: rawURL.trimmingCharacters(in: .whitespacesAndNewlines)),
+              url.scheme?.lowercased() == "https",
               let host = url.host?.lowercased(),
               ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"].contains(host),
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
@@ -41,6 +44,7 @@ final class PlaylistSourceStore: ObservableObject {
     }
 
     func delete(at offsets: IndexSet) {
+        guard !loadFailed else { errorMessage = "Saved playlists could not be read. Restore the file before making changes."; return }
         let old = sources
         sources.remove(atOffsets: offsets)
         if !save() { sources = old }
@@ -54,6 +58,7 @@ final class PlaylistSourceStore: ObservableObject {
             sources = try decoder.decode([PlaylistSource].self, from: Data(contentsOf: fileURL))
             errorMessage = nil
         } catch {
+            loadFailed = true
             errorMessage = "Could not load playlist sources: \(error.localizedDescription)"
         }
     }
