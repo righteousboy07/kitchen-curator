@@ -50,6 +50,24 @@ final class RecipeStore: ObservableObject {
         if !save() { recipes = previous }
     }
 
+    /// Save selected video references in one atomic transaction without overwriting edits.
+    @discardableResult
+    func importVideos(_ videos: [PlaylistVideo]) -> Int {
+        guard errorMessage == nil else { return 0 }
+        let previous = recipes
+        var known = Set(recipes.compactMap { $0.sourceURL?.absoluteString })
+        for video in videos {
+            guard known.insert(video.sourceURL.absoluteString).inserted else { continue }
+            recipes.append(KitchenRecipe(id: UUID(), title: video.title,
+                sourceURL: video.sourceURL, servings: nil, ingredients: [],
+                steps: [], tags: ["Needs review"], updatedAt: Date()))
+        }
+        let count = recipes.count - previous.count
+        guard count > 0 else { return 0 }
+        guard save() else { recipes = previous; return 0 }
+        return count
+    }
+
     func delete(id: UUID) {
         guard errorMessage == nil else { return }
         let previous = recipes
