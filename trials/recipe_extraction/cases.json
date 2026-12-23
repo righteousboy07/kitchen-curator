@@ -1,0 +1,49 @@
+[
+{"id":"01-clean-list","kind":"description","title":"Weeknight Lemon Garlic Shrimp Pasta",
+"text":"Dinner in 20 minutes! Serves 4.\n\nINGREDIENTS\n12 oz linguine\n1 lb large shrimp, peeled and deveined\n4 cloves garlic, minced\n3 tbsp butter\n1/2 tsp red pepper flakes\n1 1/2 tbsp lemon juice\n1/4 cup parsley, chopped\n\nMETHOD\n1. Boil the linguine for 9 minutes, then drain.\n2. Melt the butter over medium heat and cook the garlic and pepper flakes for 1 minute.\n3. Add the shrimp and cook for 4 minutes, turning once.\n4. Toss in the pasta, lemon juice and parsley.",
+"expect":{"is_recipe":true,"servings":4,"steps":[4,6],"durations":[540,60,240],"ingredients":[
+{"match":["linguine"],"quantity":[12],"unit":"oz"},{"match":["shrimp"],"quantity":[1],"unit":"lb"},{"match":["garlic"],"quantity":[4],"unit":"clove"},{"match":["butter"],"quantity":[3],"unit":"tbsp"},{"match":["pepper flakes","chili flakes"],"quantity":[0.5],"unit":"tsp"},{"match":["lemon"],"quantity":[1.5],"unit":"tbsp"},{"match":["parsley"],"quantity":[0.25],"unit":"cup"}]}},
+
+{"id":"02-links-and-sponsors","kind":"description","title":"The BEST Black Bean Tacos (you NEED these)",
+"text":"Use code TACO20 for 20% off your first 3 boxes from our sponsor! https://example.com/deal\n\nMy favorite skillet (12 inch): https://example.com/skillet\nMy knife: https://example.com/knife\n\n0:00 Intro\n1:15 The beans\n4:40 Crema\n7:02 Taste test\n\nWhat you'll need (makes enough for 3 people): two 15 oz cans black beans, 1 tsp cumin, 8 corn tortillas, 1/2 cup sour cream, 1 lime\n\nSimmer the drained beans with the cumin for 10 min and mash roughly. Stir the juice of the lime into the sour cream. Warm the tortillas in a dry pan and fill.\n\nFollow me everywhere @tacotime\n#tacos #vegetarian",
+"expect":{"is_recipe":true,"servings":3,"steps":[3,6],"durations":[600],"ingredients":[
+{"match":["black bean"],"quantity":[2],"unit":"can"},{"match":["cumin"],"quantity":[1],"unit":"tsp"},{"match":["tortilla"],"quantity":[8],"unit":null},{"match":["sour cream"],"quantity":[0.5],"unit":"cup"},{"match":["lime"],"quantity":[1],"unit":null}]}},
+
+{"id":"03-spoken-captions","kind":"captions","title":"grandma's banana bread",
+"text":"hey everybody welcome back so today we are finally making the banana bread you have all been asking for okay so first thing get your oven on to three fifty now i've got three really ripe bananas like properly black ones and you just mash those up in the bowl then we're going to melt a third of a cup of butter and that goes straight in there give it a stir now three quarters of a cup of sugar my grandma used a whole cup but i find that too sweet one egg beaten a teaspoon of vanilla okay and then a teaspoon of baking soda and a pinch of salt mix that through and last thing one and a half cups of flour and you want to stop mixing as soon as you can't see any dry bits pour that in your loaf tin and it goes in for fifty five minutes my kitchen smells amazing already okay let it cool for ten minutes before you slice it if you can wait that long and please like and subscribe",
+"expect":{"is_recipe":true,"servings":null,"steps":[4,10],"durations":[3300,600],"ingredients":[
+{"match":["banana"],"quantity":[3],"unit":null},{"match":["butter"],"quantity":[0.3333],"unit":"cup"},{"match":["sugar"],"quantity":[0.75],"unit":"cup"},{"match":["egg"],"quantity":[1],"unit":null},{"match":["vanilla"],"quantity":[1],"unit":"tsp"},{"match":["baking soda"],"quantity":[1],"unit":"tsp"},{"match":["salt"],"quantity":[1,null],"unit":"pinch"},{"match":["flour"],"quantity":[1.5],"unit":"cup"}]}},
+
+{"id":"04-speaker-corrects-herself","kind":"captions","title":"5 minute peanut noodles",
+"text":"right so for the sauce it's three tablespoons of peanut butter two tablespoons of soy sauce and then a tablespoon of chili oil sorry no a teaspoon a teaspoon of chili oil do not put a tablespoon in you will regret it then one tablespoon of rice vinegar whisk that with four tablespoons of the hot noodle water meanwhile i've got two hundred grams of ramen noodles boiling for three minutes drain them and toss it all together and that feeds two i sometimes put cilantro on top but i'm out today so we're not doing that",
+"expect":{"is_recipe":true,"servings":2,"steps":[2,6],"durations":[180],"optional":["cilantro"],"ingredients":[
+{"match":["peanut butter"],"quantity":[3],"unit":"tbsp"},{"match":["soy"],"quantity":[2],"unit":"tbsp"},{"match":["chili oil","chilli oil"],"quantity":[1],"unit":"tsp"},{"match":["vinegar"],"quantity":[1],"unit":"tbsp"},{"match":["water"],"quantity":[4],"unit":"tbsp"},{"match":["noodle","ramen"],"quantity":[200],"unit":"g"}]}},
+
+{"id":"05-two-parts","kind":"description","title":"Sticky Tofu Bowls",
+"text":"Serves 2\n\nTofu\n400 g firm tofu, cubed\n2 tbsp cornstarch\n1 tbsp soy sauce\n\nGlaze\n60 ml soy sauce\n2 tbsp maple syrup\n1 tsp grated ginger\n\nTo serve\n300 g cooked rice\n\nToss the tofu with its soy sauce, then the cornstarch. Bake at 200C for 25 minutes. Simmer the glaze ingredients for 5 minutes until sticky. Coat the tofu and serve on the rice.",
+"expect":{"is_recipe":true,"servings":2,"steps":[3,6],"durations":[1500,300],"ingredients":[
+{"match":["tofu"],"quantity":[400],"unit":"g"},{"match":["cornstarch"],"quantity":[2],"unit":"tbsp"},{"match":["soy"],"quantity":[1],"unit":"tbsp"},{"match":["soy"],"quantity":[60],"unit":"ml"},{"match":["maple"],"quantity":[2],"unit":"tbsp"},{"match":["ginger"],"quantity":[1],"unit":"tsp"},{"match":["rice"],"quantity":[300],"unit":"g"}]}},
+
+{"id":"06-no-amounts","kind":"captions","title":"how i make my everyday salad dressing",
+"text":"i never measure this honestly so olive oil a good glug of it then some red wine vinegar a spoon of dijon mustard not much a bit of honey salt and pepper and then lid on the jar and shake it like mad and that's it it keeps in the fridge about a week",
+"expect":{"is_recipe":true,"servings":null,"steps":[1,5],"durations":[],"ingredients":[
+{"match":["olive oil"],"quantity":[null],"unit":"*"},{"match":["vinegar"],"quantity":[null],"unit":"*"},{"match":["mustard"],"quantity":[null,1],"unit":"*"},{"match":["honey"],"quantity":[null],"unit":"*"},{"match":["salt"],"quantity":[null],"unit":"*"},{"match":["pepper"],"quantity":[null],"unit":"*"}]}},
+
+{"id":"07-recipe-is-elsewhere","kind":"description","title":"Perfect Chocolate Chip Cookies",
+"text":"These are the chewiest cookies I have ever made. The secret is browning the butter and resting the dough overnight.\n\nFull written recipe with amounts on my website: https://example.com/cookies\n\nMusic: Epidemic Sound\nCamera: Sony ZV-1",
+"expect":{"is_recipe":"any","servings":null,"steps":[0,3],"durations":[],"optional":["butter","dough"],"ingredients":[]}},
+
+{"id":"08-not-a-recipe","kind":"description","title":"My tiny kitchen tour!",
+"text":"Come see how I fit everything into 60 square feet. I show my 2 shelves of spices, where the flour and sugar live, and the 10 inch pan I use for everything. Next week: 3 soups for winter!",
+"expect":{"is_recipe":false,"servings":null,"steps":[0,0],"durations":[],"ingredients":[]}},
+
+{"id":"09-ranges-and-double-units","kind":"description","title":"Smoky Tomato Soup",
+"text":"Serves 4-6\n\n1 (28 oz / 794 g) can crushed tomatoes\n2-3 cloves garlic\n1 large onion, diced\n2 cups (480 ml) vegetable stock\n1 tsp smoked paprika\nsalt, to taste\ncream, optional\n\nSweat the onion for 8-10 minutes. Add the garlic and paprika for 30 seconds. Add tomatoes and stock, simmer 20 minutes, blend, season. Swirl in cream if you like.",
+"expect":{"is_recipe":true,"servings":4,"steps":[3,8],"durations":[480,30,1200],"ingredients":[
+{"match":["tomato"],"quantity":[1],"unit":"can"},{"match":["garlic"],"quantity":[2],"unit":"clove"},{"match":["onion"],"quantity":[1],"unit":"*"},{"match":["stock"],"quantity":[2],"unit":"cup"},{"match":["paprika"],"quantity":[1],"unit":"tsp"},{"match":["salt"],"quantity":[null],"unit":"*"},{"match":["cream"],"quantity":[null],"unit":"*"}]}},
+
+{"id":"10-captions-with-tangents","kind":"captions","title":"sunday chicken traybake with me",
+"text":"so my sister called this morning and she was telling me about her new job she's got two kids and a dog and she does not have time to cook so this is for her it's one tray okay eight chicken thighs skin on you could do six if they're big then a kilo of potatoes cut into chunks not too big my mother always cut them too big and we'd be waiting till nine o'clock for dinner two red onions quartered and a whole lemon sliced now three tablespoons of olive oil over the lot and two teaspoons of dried oregano i got this oregano in greece last summer it was thirty five degrees every day salt pepper get your hands in there and it goes in at two hundred for forty five minutes then take it out and scatter a hundred grams of feta on and back in for five more minutes and that's four people fed one tray to wash",
+"expect":{"is_recipe":true,"servings":4,"steps":[3,8],"durations":[2700,300],"ingredients":[
+{"match":["chicken"],"quantity":[8],"unit":null},{"match":["potato"],"quantity":[1],"unit":"kg"},{"match":["onion"],"quantity":[2],"unit":null},{"match":["lemon"],"quantity":[1],"unit":null},{"match":["olive oil"],"quantity":[3],"unit":"tbsp"},{"match":["oregano"],"quantity":[2],"unit":"tsp"},{"match":["salt"],"quantity":[null],"unit":"*"},{"match":["pepper"],"quantity":[null],"unit":"*"},{"match":["feta"],"quantity":[100],"unit":"g"}]}}
+]

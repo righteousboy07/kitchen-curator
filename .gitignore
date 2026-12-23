@@ -18,3 +18,6 @@ build/
 dist/
 release/
 *.spec
+
+# Recipe trial output
+trials/recipe_extraction/results/
